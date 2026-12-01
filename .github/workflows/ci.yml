@@ -35,6 +35,11 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Install the build sandbox runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y bubblewrap
+
       - name: Restore
         run: dotnet restore component/Pkgsrv.sln
 
